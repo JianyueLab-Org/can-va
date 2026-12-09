@@ -61,9 +61,12 @@ zh-cn（默认）、zh-tw、en-us、ja-jp。四个文件键完全一致（`langu
 ## 和 can-ui 的接缝
 
 - 依赖 can-ui 里的站点键 `va`（`CanFrame current="va"`、`siteLabel`、
-  `can-ui-check-pages va`）。
-- 页面先上线，再往 can-ui 的页面表加条目；删页面前先从页面表删。否则
-  `bun run check:pages` 红。
+  `can-ui-check-pages va`）。**can-ui 的 `main` 还没有这个键**：`src/sites.ts` 的 `SiteKey`
+  里没有 `va`，该键只在 `va-p1` 分支上（提交 `7f61c7f`，版本号 27.9.0）。
+- 所以 `package.json` 用 git SHA 钉住 `github:JianyueLab-Org/can-ui#7f61c7f…`，而不是版本号。
+  页面先上线，再往 can-ui 的页面表加条目；删页面前先从页面表删。否则 `bun run check:pages` 红。
+- can-ui 的 `bump-consumers.yml` 矩阵里**没有 can-va**，合进 can-ui `main` 之后要一起加，否则
+  这里永远停在那个 SHA。
 
 ## 本地开发
 
