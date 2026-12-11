@@ -109,7 +109,8 @@
       "rank_name_taken": "已經有同名的等級。",
       "last_rank": "至少要保留一個等級。",
       "member_inactive": "你的 CAN 帳戶已被停用或尚未啟用，無法使用虛擬航空公司。",
-      "permission_not_held": "只能授予你自己擁有的權限。"
+      "permission_not_held": "只能授予你自己擁有的權限。",
+      "account_not_found": "找不到該 CAN ID，帳戶不存在或已註銷。"
     }
   },
   "home": {

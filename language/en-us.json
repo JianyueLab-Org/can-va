@@ -109,7 +109,8 @@
       "rank_name_taken": "A rank with this name already exists.",
       "last_rank": "At least one rank must remain.",
       "member_inactive": "Your CAN account is suspended or not activated, so you cannot use the virtual airline.",
-      "permission_not_held": "You can only grant permissions you hold yourself."
+      "permission_not_held": "You can only grant permissions you hold yourself.",
+      "account_not_found": "No CAN account with that ID exists, or it has been closed."
     }
   },
   "home": {

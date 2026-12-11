@@ -109,7 +109,8 @@
       "rank_name_taken": "已经有同名的等级。",
       "last_rank": "至少要保留一个等级。",
       "member_inactive": "你的 CAN 账户已被停用或尚未激活，无法使用虚拟航司。",
-      "permission_not_held": "只能授予你自己拥有的权限。"
+      "permission_not_held": "只能授予你自己拥有的权限。",
+      "account_not_found": "找不到该 CAN ID，账户不存在或已注销。"
     }
   },
   "home": {
