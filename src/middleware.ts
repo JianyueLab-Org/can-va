@@ -17,6 +17,9 @@ function isUnguarded(pathname: string): boolean {
   return pathname.startsWith("/api/") || pathname === "/healthz";
 }
 
+/** 账户停用或未激活时渲染的页面（`src/pages/inactive.astro`）。 */
+const INACTIVE_PATH = "/inactive";
+
 function unavailable(): Response {
   return new Response("The airline service is unavailable. Please try again.", {
     status: 503,
@@ -39,6 +42,11 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
   if (outcome.kind === "signed-out") {
     return withSecurityHeaders(context.redirect(signInUrl(context.url)));
+  }
+  if (outcome.kind === "inactive") {
+    // 停用或未激活的账户：任何一页都换成说明页，地址不变，状态 403。
+    context.locals.me = null;
+    return withSecurityHeaders(await next(INACTIVE_PATH));
   }
   context.locals.me = outcome.me;
 

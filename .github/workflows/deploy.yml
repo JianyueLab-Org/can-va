@@ -27,6 +27,7 @@ jobs:
       namespace: can-va
       manifest: deploy/k8s.yaml
       environment_url: https://va.ceruleanavi.net
+      bun-version: 1.4.5
     secrets:
       KUBECONFIG_B64: ${{ secrets.KUBECONFIG_B64 }}
       GHCR_PULL_TOKEN: ${{ secrets.GHCR_PULL_TOKEN }}

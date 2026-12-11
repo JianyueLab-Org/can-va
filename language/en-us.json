@@ -107,7 +107,10 @@
       "not_active_member": "They are not an active member of this airline.",
       "role_name_taken": "A role with this name already exists.",
       "rank_name_taken": "A rank with this name already exists.",
-      "last_rank": "At least one rank must remain."
+      "last_rank": "At least one rank must remain.",
+      "member_inactive": "Your CAN account is suspended or not activated, so you cannot use the virtual airline.",
+      "permission_not_held": "You can only grant permissions you hold yourself.",
+      "account_not_found": "No CAN account with that ID exists, or it has been closed."
     }
   },
   "home": {
@@ -455,5 +458,10 @@
         }
       }
     }
+  },
+  "inactive": {
+    "title": "Virtual airline unavailable",
+    "description": "Your CAN account is suspended or not yet activated, so you cannot use the virtual airline. You can continue once your account is active again.",
+    "home": "Back to the main site"
   }
 }
