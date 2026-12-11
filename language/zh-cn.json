@@ -107,7 +107,9 @@
       "not_active_member": "对方不是这家航司的活跃成员。",
       "role_name_taken": "已经有同名的角色。",
       "rank_name_taken": "已经有同名的等级。",
-      "last_rank": "至少要保留一个等级。"
+      "last_rank": "至少要保留一个等级。",
+      "member_inactive": "你的 CAN 账户已被停用或尚未激活，无法使用虚拟航司。",
+      "permission_not_held": "只能授予你自己拥有的权限。"
     }
   },
   "home": {
@@ -455,5 +457,10 @@
         }
       }
     }
+  },
+  "inactive": {
+    "title": "无法使用虚拟航司",
+    "description": "你的 CAN 账户已被停用或尚未激活，暂时无法使用虚拟航司。账户恢复正常后即可继续使用。",
+    "home": "返回主站"
   }
 }

@@ -12,6 +12,8 @@ import { fetchVa, type VaContext } from "@/server/canVa";
 export type MeOutcome =
   | { kind: "authenticated"; me: Me }
   | { kind: "signed-out" }
+  /** 账户停用（rating 0）、未激活（-1）或被禁用：can-va-api 答 403 `member_inactive`。 */
+  | { kind: "inactive" }
   | { kind: "unavailable" };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -31,6 +33,15 @@ function isMe(value: unknown): value is Me {
   );
 }
 
+async function errorCode(response: Response): Promise<string | null> {
+  try {
+    const body: unknown = await response.json();
+    return isRecord(body) && typeof body.error === "string" ? body.error : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function resolveMe(context: VaContext): Promise<MeOutcome> {
   if (!context.request.headers.get("cookie")) return { kind: "signed-out" };
   let response: Response;
@@ -40,6 +51,11 @@ export async function resolveMe(context: VaContext): Promise<MeOutcome> {
     return { kind: "unavailable" };
   }
   if (response.status === 401) return { kind: "signed-out" };
+  if (response.status === 403) {
+    return (await errorCode(response)) === "member_inactive"
+      ? { kind: "inactive" }
+      : { kind: "unavailable" };
+  }
   if (response.status !== 200) return { kind: "unavailable" };
   try {
     const body: unknown = await response.json();
