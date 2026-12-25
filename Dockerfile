@@ -2,7 +2,7 @@
 # can-va — virtual airlines. Astro SSR (standalone Node adapter), the same shape
 # as can-database. Holds no credential and no Secret: it forwards the member's
 # can-api cookie to can-va-api.
-FROM oven/bun:1 AS build
+FROM oven/bun:1.4.5 AS build
 WORKDIR /app
 
 # .npmrc comes along because can-ui lives on GitHub Packages, which demands a
