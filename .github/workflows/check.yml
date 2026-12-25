@@ -7,6 +7,10 @@ on:
   workflow_call:
 
 # 和本地同一组命令：bun run lint 加一次构建，再核对 can-ui 的页面表。
+permissions:
+  contents: read
+  packages: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
