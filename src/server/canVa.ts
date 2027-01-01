@@ -25,13 +25,24 @@ export class UpstreamUnavailable extends Error {
   }
 }
 
+/**
+ * 访客 IP（Cloudflare 写的 `CF-Connecting-IP`）转给 can-va-api，它按这个给会话查询
+ * 限流；不带就只受全站共用的名额约束。只发给 can-va-api：can-api 走公网地址，那一跳
+ * 由 Cloudflare 自己写这个头。
+ */
+export function forwardVisitorIp(request: Request, headers: Headers): void {
+  const ip = request.headers.get("cf-connecting-ip");
+  if (ip) headers.set("cf-connecting-ip", ip);
+}
+
 export async function fetchVa(
   context: VaContext,
   path: string,
 ): Promise<Response> {
-  const headers: Record<string, string> = { accept: "application/json" };
+  const headers = new Headers({ accept: "application/json" });
   const cookie = context.request.headers.get("cookie");
-  if (cookie) headers.cookie = cookie;
+  if (cookie) headers.set("cookie", cookie);
+  forwardVisitorIp(context.request, headers);
   try {
     return await fetch(CAN_VA_API_ORIGIN + path, {
       headers,
