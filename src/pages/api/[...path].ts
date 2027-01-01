@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { CAN_API_ORIGIN, CAN_VA_API_ORIGIN, origin } from "@/lib/config";
+import { forwardVisitorIp } from "@/server/canVa";
 
 export const prerender = false;
 
@@ -225,6 +226,7 @@ const handler: APIRoute = async (context) => {
   if (cookie) headers.set("cookie", cookie);
   const contentType = context.request.headers.get("content-type");
   if (contentType) headers.set("content-type", contentType);
+  if (!toCanApi) forwardVisitorIp(context.request, headers);
   // can-va-api 对写操作查 Origin（`ALLOWED_ORIGINS`）。服务端 fetch 不会自己带，
   // 所以把上面刚验过的那一个带过去。can-api 那条不带。
   if (UNSAFE.has(method) && !toCanApi) headers.set("origin", origin());

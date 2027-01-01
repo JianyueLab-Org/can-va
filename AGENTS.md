@@ -30,6 +30,8 @@ can-ui，跑在 jyl-tyo 上，由 CI 部署，Ingress 走 `cloudflare-tunnel`。
 - 岛屿只打本站的 `src/pages/api/[...path].ts`。白名单只收岛屿在用的 `/api/v1/va/*`
   成员路由，加一条转给 can-api 的 `POST /api/v1/auth/signout`（外壳的退出登录）。
   **不收** `/api/v1/va/staff/*` 和 `/api/v1/internal/*`。
+- 两条路都把 `CF-Connecting-IP` 转给 can-va-api，它按访客 IP 给会话查询限流。转给 can-api
+  的那一条不带。
 - 写操作：`Origin` 必须等于 `PUBLIC_ORIGIN`（403 `bad_origin`），再把这个 Origin 转给
   can-va-api（它查 `ALLOWED_ORIGINS`）。`astro.config.mjs` 里 `checkOrigin` 是关的。
 - 岛屿用到的每一条路径都写在 `src/lib/va.ts`，写成字面量。`src/lib/allowList.test.ts`
